@@ -8,16 +8,16 @@
     "description": "React App to visualize Spotify listening data. Visualizes the data by having individual nodes for every artist and linking the songs they are credited with to them. Songs that share artists have multiple connections to each artist. Shows most played songs and artists via play time and song count. Uses the JSON files received when requesting Extended Streaming History from spotify. ",
     "tech": [
       "React",
-      "Java Script",
+      "JavaScript",
       "Git"
     ],
     "role": "Solo Project",
     "date": "Fall 2026",
     "imgs": [
-      "/data/project_imgs/Spotify%20Universe_0_image.png",
-      "/data/project_imgs/Spotify%20Universe_1_image.png",
-      "/data/project_imgs/Spotify%20Universe_2_image.png",
-      "/data/project_imgs/Spotify%20Universe_3_image.png"
+      "/data/project_imgs/spotify-universe_0_image.png",
+      "/data/project_imgs/spotify-universe_1_image.png",
+      "/data/project_imgs/spotify-universe_2_image.png",
+      "/data/project_imgs/spotify-universe_3_image.png"
     ]
   },
   {
@@ -35,12 +35,12 @@
     "role": "Solo Project",
     "date": "Summer 2026",
     "imgs": [
-      "/data/project_imgs/Runaway%20Bomber_0_logo.png",
-      "/data/project_imgs/Runaway%20Bomber_1_Screenshot%202026-07-26%20124128.png",
-      "/data/project_imgs/Runaway%20Bomber_2_Screenshot%202026-07-26%20124213.png",
-      "/data/project_imgs/Runaway%20Bomber_3_Screenshot%202026-07-26%20124227.png",
-      "/data/project_imgs/Runaway%20Bomber_4_Screenshot%202026-07-26%20124246.png",
-      "/data/project_imgs/Runaway%20Bomber_5_Screenshot%202026-07-26%20124305.png"
+      "/data/project_imgs/runaway-bomber_0_logo.png",
+      "/data/project_imgs/runaway-bomber_1_Screenshot%202026-07-26%20124128.png",
+      "/data/project_imgs/runaway-bomber_2_Screenshot%202026-07-26%20124213.png",
+      "/data/project_imgs/runaway-bomber_3_Screenshot%202026-07-26%20124227.png",
+      "/data/project_imgs/runaway-bomber_4_Screenshot%202026-07-26%20124246.png",
+      "/data/project_imgs/runaway-bomber_5_Screenshot%202026-07-26%20124305.png"
     ]
   },
   {
@@ -58,19 +58,19 @@
     "role": "Solo Project",
     "date": "Summer 2026",
     "imgs": [
-      "/data/project_imgs/Resaturator_0_logo.png",
-      "/data/project_imgs/Resaturator_1_Screenshot%202026-06-13%20142443.png",
-      "/data/project_imgs/Resaturator_2_Screenshot%202026-06-13%20142529.png",
-      "/data/project_imgs/Resaturator_3_Screenshot%202026-06-13%20142346.png",
-      "/data/project_imgs/Resaturator_4_Screenshot%202026-06-13%20143031.png",
-      "/data/project_imgs/Resaturator_5_Screenshot%202026-06-13%20142416.png"
+      "/data/project_imgs/resaturator_0_logo.png",
+      "/data/project_imgs/resaturator_1_Screenshot%202026-06-13%20142443.png",
+      "/data/project_imgs/resaturator_2_Screenshot%202026-06-13%20142529.png",
+      "/data/project_imgs/resaturator_3_Screenshot%202026-06-13%20142346.png",
+      "/data/project_imgs/resaturator_4_Screenshot%202026-06-13%20143031.png",
+      "/data/project_imgs/resaturator_5_Screenshot%202026-06-13%20142416.png"
     ]
   },
   {
     "id": "drifting-game",
     "title": "Drifiting Game",
     "type": "game",
-    "description": "Created a full game loop of a collectathon game using SDL3, building systems up from scratch. Worked on a collision system using the Separating Axis Theorem, a player save-and-load system, saving different types of data to files, and created a sound system for playing sounds using SDL3 audio functions, with object pools to play multiple streams at once.",
+    "description": "A custom 2D engine using SDL3 to create a drifting collectathon game.\n\nI built this with a partner for a Game Architecture final project, using parts of our own engines we had been building all semester. The goal was to build a functional game loop using prior systems as well as creating new ones we would need.\n\n### My Contributions\n- Sound Manager loads audio effects into a map, which are played on audio streams in a memory pool, allowing for a small memory footprint and cache-friendly execution.\n- PlayerPrefs reads and writes data to text files with easy-to-use functions, giving file I/O a streamlined workflow; inspired by Unity's PlayerPrefs.\n- Level Loader loads a level based on an image; this is so the levels could be drawn as pixel art and then loaded, allowing anyone to create levels.\n\n### Project Reflection\nOne problem we had was collisions, as the player is a car, so a rectangular collision was needed, and it needed to rotate. To achieve this, I used the Separating Axis Theorem (SAT) to check if the player collided with the wall. Because narrow-phase detection is slow on many colliders, I implemented a broad-phase check with a circle check to see if two colliders were near each other.\n\nOne choice I made was to limit the number of audio streams to 8 instead of making a new one every time one is needed. This was done as only a couple of sound effects are ever played, and it's fine if a sound isn't played due to all streams being full. The benefit was that it's more cache-friendly to create the streams together at the start and pool them.\n\nOne thing I would improve is the Level Loading, as creating a collider for every tile is wasteful and limits how large maps could be. A 32x32 image map with 50% fill would have 512 separate wall colliders to check against every Unit every frame. Even with static colliders for the walls, this can still be expensive when there are multiple Unit colliders. (The densest map has 364 and 6 Unit colliders, which is 2184 checks) To solve this, better broad-phase collision checks and removing unnecessary colliders, like the ones behind other colliders, would help performance.\n\nI'm proud of the game we made, and we ended up with a fun experience that works and runs smoothly. I learned a lot about it: the things that worked, the things that didn't, and the things that worked but have a better solution.\n",
     "tech": [
       "C++",
       "SDL3",
@@ -78,15 +78,16 @@
     ],
     "role": "Team Member",
     "date": "Spring 2026",
+    "is_top": true,
     "imgs": [
-      "/data/project_imgs/Drifiting%20Game_0_DriftingGame.png"
+      "/data/project_imgs/drifting-game_0_DriftingGame.png"
     ]
   },
   {
     "id": "network-lobby",
     "title": "Network Lobby System",
     "type": "project",
-    "description": "Created a lobby system similar to Among Us, using room codes to connect and join friends' rooms. Acted as lead network developer, creating the backend network systems for the server, client, and room logic. It was built using the Boost Asio C++ library for networking and SDL3 for the front end. Players can create and join other rooms as well as search for public rooms to join.",
+    "description": "A custom network lobby system built with SDL3, C++, and Boost.Asio.\n\nI created this with two partners for my Network Programming final project. The goal was to create an Among Us-style lobby system, allowing friends to connect to or search for lobbies without having to port forward or give their IP to the players.\n\n### My Contributions\nMy main focus for this project was the network backend, while my partners focused on implementing the front-end GUI the player would actually interact with.\n- The architecture of the project revolves around a central server that handles room creation and acts as a relay server, letting the players join and play quickly without having to worry about network settings or configurations.\n- Room code generation creates all available room codes on startup while checking for profanity; when a room requests registration, the server sends the room an available code and stores the socket when it is created on room initialization.\n- The system makes use of bit readers and writers to compress all the data into bitstreams with varint-encoded integers and length-prefixed strings, keeping the amount of data sent low to take the strain off the central server. These packets are sent from the client to the server, or vice versa, with packet headers allowing the data to be translated on either end.\n\n### Project Reflection\nA problem I had was compressing the data of objects and variables into bitstreams. The system to do it was made, but when it came to sending and reading it, debugging any problems was very difficult, as the data that was coming in was binary. Creating easy-to-use helper functions on top of the C++ networking system helped with this a lot, as everything was standardized when sending data. This also meant that any bug found could be traced back to one of the functions, eliminating the need for any shotgun surgery.\n\nA design decision I made was using usernames as unique identifiers. This meant that a connection would be rejected if someone already had the same username as you, which meant the correct data would always go to the right person instead of two people or the wrong one. I made this choice as we were focused on making the architecture of the project rather than a universally unique identifier (UUID) system. However, it's definitely something I would want to implement, as it would allow people with the same name to join and play and remove the annoyance of finding an available username.\n\nOverall, I am very proud of the system we created, and seeing it all come together with packets being sent and the menus and lobby screen changing was very satisfying. This project definitely showed how many different ways there are to implement and create a lobby system and the pros and cons of each of them.\n",
     "tech": [
       "C++",
       "SDL3",
@@ -95,8 +96,11 @@
     ],
     "role": "Team Member",
     "date": "Spring 2026",
+    "is_top": true,
     "imgs": [
-      "/data/project_imgs/Network%20Lobby%20System_0_LobbySystem.png"
+      "/data/project_imgs/network-lobby_0_LobbySystem.png",
+      "/data/project_imgs/network-lobby_1_Screenshot%202026-11-30%20183224.png",
+      "/data/project_imgs/network-lobby_2_Screenshot%202026-11-30%20183311.png"
     ]
   },
   {
@@ -115,12 +119,12 @@
     "role": "Team Member",
     "date": "Spring 2026",
     "imgs": [
-      "/data/project_imgs/Within%20Nets%20Reach_0_WNR.png",
-      "/data/project_imgs/Within%20Nets%20Reach_1_uOJJGP.png",
-      "/data/project_imgs/Within%20Nets%20Reach_2_QRhxcQ.png",
-      "/data/project_imgs/Within%20Nets%20Reach_3_Cjen8o.png",
-      "/data/project_imgs/Within%20Nets%20Reach_4_EunPkX.png",
-      "/data/project_imgs/Within%20Nets%20Reach_5_viHw_W.png"
+      "/data/project_imgs/within-nets-reach_0_WNR.png",
+      "/data/project_imgs/within-nets-reach_1_uOJJGP.png",
+      "/data/project_imgs/within-nets-reach_2_QRhxcQ.png",
+      "/data/project_imgs/within-nets-reach_3_Cjen8o.png",
+      "/data/project_imgs/within-nets-reach_4_EunPkX.png",
+      "/data/project_imgs/within-nets-reach_5_viHw_W.png"
     ]
   },
   {
@@ -138,13 +142,14 @@
     ],
     "role": "Team Member",
     "date": "Spring 2026",
+    "is_top": true,
     "imgs": [
-      "/data/project_imgs/Gone%20Bananas!_0_GoneBananas.png",
-      "/data/project_imgs/Gone%20Bananas!_1_YtNEYX.png",
-      "/data/project_imgs/Gone%20Bananas!_2_EmvIrG.png",
-      "/data/project_imgs/Gone%20Bananas!_3_qmED6l.png",
-      "/data/project_imgs/Gone%20Bananas!_4_mijO2Z.png",
-      "/data/project_imgs/Gone%20Bananas!_5_cW%2BACA.png"
+      "/data/project_imgs/gone-bananas_0_GoneBananas.png",
+      "/data/project_imgs/gone-bananas_1_YtNEYX.png",
+      "/data/project_imgs/gone-bananas_2_EmvIrG.png",
+      "/data/project_imgs/gone-bananas_3_qmED6l.png",
+      "/data/project_imgs/gone-bananas_4_mijO2Z.png",
+      "/data/project_imgs/gone-bananas_5_cW%2BACA.png"
     ]
   },
   {
@@ -161,9 +166,10 @@
     ],
     "role": "Team Member",
     "date": "Fall 2025",
+    "is_top": true,
     "imgs": [
-      "/data/project_imgs/Terrain%20Generation_0_genExample.png",
-      "/data/project_imgs/Terrain%20Generation_1_smileExample.png"
+      "/data/project_imgs/terrain-generation_0_genExample.png",
+      "/data/project_imgs/terrain-generation_1_smileExample.png"
     ]
   },
   {
@@ -180,22 +186,7 @@
     "role": "Team Member",
     "date": "Fall 2025",
     "imgs": [
-      "/data/project_imgs/Chess%20Bot_0_Board.png"
-    ]
-  },
-  {
-    "id": "thunderbird-4",
-    "title": "Thunderbird 4",
-    "type": "art",
-    "link_type": "Browser",
-    "description": "3D model of Thunderbird 4 submarine from 'Thunderbirds Are Go!' (2015). Modeled in Blender with custom metallic hull shaders. Created underwater environment using volumetric lighting, caustics, and atmospheric effects.",
-    "tech": [
-      "Blender"
-    ],
-    "role": "Solo Project",
-    "date": "Summer 2025",
-    "imgs": [
-      "/data/project_imgs/Thunderbird%204_0_Thunderbird4_07.png"
+      "/data/project_imgs/chess-bot_0_Board.png"
     ]
   },
   {
@@ -212,9 +203,9 @@
     "role": "Solo Project",
     "date": "Summer 2025",
     "imgs": [
-      "/data/project_imgs/KillerBeatz_0_KB.png",
-      "/data/project_imgs/KillerBeatz_1_chthHi.png",
-      "/data/project_imgs/KillerBeatz_2_xp_6JI.png"
+      "/data/project_imgs/killerbeatz_0_KB.png",
+      "/data/project_imgs/killerbeatz_1_chthHi.png",
+      "/data/project_imgs/killerbeatz_2_xp_6JI.png"
     ]
   },
   {
@@ -230,7 +221,7 @@
     "role": "Team Lead",
     "date": "Spring 2025",
     "imgs": [
-      "/data/project_imgs/Little%20Guy%20Grove_0_Sound_2.png"
+      "/data/project_imgs/little-guy-grove_0_Sound_2.png"
     ]
   },
   {
@@ -248,7 +239,7 @@
     "role": "Solo Project",
     "date": "Spring 2025",
     "imgs": [
-      "/data/project_imgs/TANKS%3A%20Card%20Edition_0_Tanks.png"
+      "/data/project_imgs/tanks-card-game_0_Tanks.png"
     ]
   },
   {
@@ -266,7 +257,7 @@
     "role": "Solo Project",
     "date": "Spring 2025",
     "imgs": [
-      "/data/project_imgs/Charlie's%20Adventure_0_CharliesAdventure.png"
+      "/data/project_imgs/charlies-adventure_0_CharliesAdventure.png"
     ]
   },
   {
@@ -284,7 +275,7 @@
     "role": "Solo Project",
     "date": "Spring 2025",
     "imgs": [
-      "/data/project_imgs/Grapple%20Cube%20of%20Power_0_GrappleCupeOfPower.png"
+      "/data/project_imgs/grappler-cube-of-power_0_GrappleCupeOfPower.png"
     ]
   },
   {
@@ -302,99 +293,7 @@
     "role": "Team Member",
     "date": "Fall 2024",
     "imgs": [
-      "/data/project_imgs/John%20%2B%20Friend%20Office%20Crusade_0_JFOC.png"
-    ]
-  },
-  {
-    "id": "thunderbird-3",
-    "title": "Thunderbird 3",
-    "type": "art",
-    "link_type": "Browser",
-    "description": "3D model of Thunderbird 3 spacecraft from 'Thunderbirds Are Go!' (2015). Modeled in Blender with volumetric smoke simulations for rocket booster exhaust trails. Created space environment using a custom skybox.",
-    "tech": [
-      "Blender"
-    ],
-    "role": "Solo Project",
-    "date": "Summer 2024",
-    "imgs": [
-      "/data/project_imgs/Thunderbird%203_0_Thunderbird3_010.png"
-    ]
-  },
-  {
-    "id": "pyromaniac-penguins",
-    "title": "Pyromaniac Penguins",
-    "type": "art",
-    "link_type": "Browser",
-    "description": "3D model of a penguin in a flamethrower chair with a drone companion. Modeled in Blender using volumetric flame simulations. Used curve modeling for detailed pipes, wires, and structural components.",
-    "tech": [
-      "Blender"
-    ],
-    "role": "Solo Project",
-    "date": "Summer 2024",
-    "imgs": [
-      "/data/project_imgs/Pyromaniac%20Penguins_0_PyromaniacPenguins.png"
-    ]
-  },
-  {
-    "id": "thunderbird-2",
-    "title": "Thunderbird 2",
-    "type": "art",
-    "link_type": "Browser",
-    "description": "3D model of Thunderbird 2 cargo ship from 'Thunderbirds Are Go!' (2015). Modeled in Blender with volumetric smoke simulations for sand kicked up by thrusters. Created custom emission shaders for engine effects.",
-    "tech": [
-      "Blender"
-    ],
-    "role": "Solo Project",
-    "date": "Summer 2024",
-    "imgs": [
-      "/data/project_imgs/Thunderbird%202_0_Thunderbird2_003.png"
-    ]
-  },
-  {
-    "id": "suits",
-    "title": "Suits",
-    "type": "art",
-    "link_type": "Browser",
-    "description": "3D model of tailored suit created in Blender from sewing pattern templates. Used cloth simulation to assemble pattern pieces with realistic seams and draping. Modeled accurate fit and fabric behavior.",
-    "tech": [
-      "Blender"
-    ],
-    "role": "Solo Project",
-    "date": "Summer 2024",
-    "imgs": [
-      "/data/project_imgs/Suits_0_Suit4.png",
-      "/data/project_imgs/Suits_1_Suit3.png",
-      "/data/project_imgs/Suits_2_Suit5.png"
-    ]
-  },
-  {
-    "id": "tardis-interior",
-    "title": "TARDIS Interior",
-    "type": "art",
-    "link_type": "Browser",
-    "description": "Custom TARDIS interior console room design modeled in Blender. Created detailed mechanical components, brass fixtures, and control panel instrumentation. Implemented custom emission shaders with animated lighting sequences.",
-    "tech": [
-      "Blender"
-    ],
-    "role": "Solo Project",
-    "date": "Summer 2024",
-    "imgs": [
-      "/data/project_imgs/TARDIS%20Interior_0_DoorShot4K.png"
-    ]
-  },
-  {
-    "id": "thunderbird-1",
-    "title": "Thunderbird 1",
-    "type": "art",
-    "link_type": "Browser",
-    "description": "3D model of Thunderbird 1 hypersonic rocket from 'Thunderbirds Are Go!' (2015). Modeled in Blender with volumetric materials for thruster effects. Created a grass environment using Blender's particle system.",
-    "tech": [
-      "Blender"
-    ],
-    "role": "Solo Project",
-    "date": "Summer 2024",
-    "imgs": [
-      "/data/project_imgs/Thunderbird%201_0_Thunderbird1_003.png"
+      "/data/project_imgs/john-and-friend_0_JFOC.png"
     ]
   }
 ]
