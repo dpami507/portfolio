@@ -22,5 +22,5 @@ jobs:
         run: |
           git config user.name "airtable-sync"
           git config user.email "actions@github.com"
-          git add -A public/data public/airtable-images
+          git add -A public/data
           git diff --staged --quiet || (git commit -m "Sync from Airtable" && git push)
