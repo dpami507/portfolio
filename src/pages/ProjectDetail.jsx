@@ -20,6 +20,7 @@ function ProjectDetail() {
             const loadedProjects = await getProjects();
             setProjects(loadedProjects);
             setLoading(false);
+
         }
         load();
     })
@@ -60,8 +61,10 @@ function ProjectDetail() {
             </div>
         );
 
+        var title = `David Amidon - ${project.title}`;
     return (
         <>
+            <title>{title}</title>
             <div className='container'>
                 <div className="project-container">
                     <div className='image-wrapper'>

@@ -17,7 +17,7 @@ function BoxLink({id, type, img, link, title, description, tech}) {
         </div>
         <div className="card-info">
           <h3>{title}</h3>
-          <p>&nbsp;&nbsp;&nbsp;&nbsp;{description}</p>
+          <p>{description}</p>
           <div className="bottom-card">
             <div className="tech-stack">
               <ul>

@@ -8,6 +8,7 @@ function Contact() {
 
     return (
     <>
+        <title>David Amidon - Contact</title>
         <Heading title={"Contact"}/>
         <div className='contact'>
             <div className='info'>

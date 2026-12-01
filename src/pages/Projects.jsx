@@ -34,6 +34,7 @@ function Projects() {
 
     return (
     <>
+        <title>David Amidon - Projects</title>
         <Heading title={"Projects"}/>
         <h1 className="sectionTitle">Top Projects</h1>
         <ol className='workcomp-container'>
