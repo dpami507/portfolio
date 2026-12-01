@@ -1,8 +1,8 @@
 import {mkdir, writeFile, rm} from 'node:fs/promises';
 import path from 'node:path';
 
-const AIRTABLE_TOKEN = import.meta.env.VITE_AIRTABLE_TOKEN;
-const BASE_ID = import.meta.env.VITE_AIRTABLE_BASE_ID;
+const AIRTABLE_TOKEN = process.env.VITE_AIRTABLE_TOKEN;
+const BASE_ID = process.env.VITE_AIRTABLE_BASE_ID;
 
 const BASE_DIR = "public/data/"
 
@@ -69,13 +69,14 @@ async function writeProjects() {
             tech: record.fields.tech,
             role: record.fields.role,
             date: record.fields.date,
+            is_top: record.fields.is_top,
             imgs: [],
         }
 
         // Download images
         let imageCount = 0;
         for (const image of record.fields.img) {
-            const dest = await downloadImage(image.url, BASE_DIR + PROJECT_IMG_DIR, `${record.fields.title}_${imageCount}_${image.filename}`);
+            const dest = await downloadImage(image.url, BASE_DIR + PROJECT_IMG_DIR, `${record.fields.id}_${imageCount}_${image.filename}`);
             console.log(`Downloaded ${path.resolve(dest)}`);
             imageCount++;
 

@@ -15,22 +15,30 @@ function Home() {
     const items = [];
     const skillsList = [];
 
-    for (let i = 0; i < 3; i++) {
-        items.push(
-            <BoxLink
-                key={projects[i].id}
-                id={projects[i].id}
-                type={projects[i].type}
-                img={projects[i].imgs[0]}
-                link={projects[i].link}
-                link_type={projects[i].link_type}
-                title={projects[i].title}
-                description={projects[i].description}
-                tech={projects[i].tech}
-                role={projects[i].role}
-                date={projects[i].date}
-            />
-        );
+    var counter = 0;
+    var index = 0;
+    while(counter < 3)
+    {
+        if(projects[index].is_top)
+        {
+            items.push(
+                <BoxLink
+                    key={projects[index].id}
+                    id={projects[index].id}
+                    type={projects[index].type}
+                    img={projects[index].imgs[0]}
+                    link={projects[index].link}
+                    link_type={projects[index].link_type}
+                    title={projects[index].title}
+                    description={projects[index].description}
+                    tech={projects[index].tech}
+                    role={projects[index].role}
+                    date={projects[index].date}
+                />
+            );
+            counter++;
+        }
+        index++;
     }
     for(let c = 0; c < 2; c++) {
         for (let i = 0; i < skills.length; i++) {
@@ -49,7 +57,7 @@ function Home() {
         <div className='landing'>
             <div className='landing-text'>
                 <h1>David Amidon</h1>
-                <p className='subtitle'>Game Programming BS | Computer Science Major</p>
+                <p className='subtitle'>Game Programming BS | Computer Science Minor</p>
                 <p className='tech'>C++ / C# (.NET) / Git / Unity / OpenGL / SDL3 / ASIO</p>
                 <p>Burlington, VT</p>
             </div>
@@ -76,7 +84,7 @@ function Home() {
         <div className="line"></div>
 
         <div className='recentwork'>
-            <h2>Recent Work</h2>
+            <h2>My Work</h2>
             <div className='boxlink-container'>
                 {items}
             </div>

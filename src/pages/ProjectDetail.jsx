@@ -2,7 +2,10 @@ import { useParams, useNavigate } from 'react-router-dom'
 import {getProjects} from '../work';
 import { useState, useEffect } from 'react';
 import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
+import Markdown from 'react-markdown';
+import remarkGfm from 'remark-gfm'
 import './ProjectDetail.css'
+import remarkBreaks from "remark-breaks";
 
 function ProjectDetail() {
     const { projectId } = useParams();
@@ -61,27 +64,29 @@ function ProjectDetail() {
         <>
             <div className='container'>
                 <div className="project-container">
-                <div className='image-wrapper'>
-                    <img src={src} alt={project.title || "Project Screenshot"} loading="lazy" />
-                </div>
-
-                {project.imgs?.length > 1 && (
-                    <div className='image-nav'>
-                        <button className='prev-image' onClick={goToPrevImage}><FaChevronLeft size={18} /></button>
-                        <div className='image-dots'>
-                            {project.imgs.map((_, i) => (
-                                <span
-                                    key={i}
-                                    className={`dot ${i === currentImageIndex ? 'active' : ''}`}
-                                    onClick={() => setCurrentImageIndex(i)}
-                                />
-                            ))}
-                        </div>
-                        <button className='next-image' onClick={goToNextImage}><FaChevronRight size={18} /></button>
+                    <div className='image-wrapper'>
+                        <img src={src} alt={project.title || "Project Screenshot"} loading="lazy" />
                     </div>
-                )}
-                    <h2>{project.title}</h2>
-                    <p>&nbsp;&nbsp;&nbsp;&nbsp;{project.description}</p>
+
+                    {project.imgs?.length > 1 && (
+                        <div className='image-nav'>
+                            <button className='prev-image' onClick={goToPrevImage}><FaChevronLeft size={18} /></button>
+                            <div className='image-dots'>
+                                {project.imgs.map((_, i) => (
+                                    <span
+                                        key={i}
+                                        className={`dot ${i === currentImageIndex ? 'active' : ''}`}
+                                        onClick={() => setCurrentImageIndex(i)}
+                                    />
+                                ))}
+                            </div>
+                            <button className='next-image' onClick={goToNextImage}><FaChevronRight size={18} /></button>
+                        </div>
+                    )}
+                    <h1>{project.title}</h1>
+                    <Markdown remarkPlugins={[remarkGfm, remarkBreaks]}>
+                        {project.description}
+                    </Markdown>
                     <div className="tech-stack-detail">
                         <p><b>Tech Stack:</b> {project.tech.join(", ")}</p>
                         <p><b>Role:</b> {project.role}</p>

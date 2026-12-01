@@ -1,6 +1,6 @@
 .workcomp-container
 {
-  margin: 2.5vw 0px;
+  margin: 0 0 40px 0;
 
   justify-self: center;
   display: grid;
@@ -9,6 +9,16 @@
   grid-template-columns: auto auto auto auto;
 
   gap: 25px;
+}
+
+.sectionTitle {
+  font-weight: 500;
+  font-size: 2.5vw;
+
+  color: white;
+
+  text-align: center;
+  margin: 20px
 }
 
 @media (max-width: 1800px) {

@@ -8,11 +8,14 @@ function Projects() {
 
     const projects = getProjects();
 
-    const items = [];
+    const topProjects = [];
+    const otherProjects = [];
 
     for (let i = 0; i < projects.length; i++) {
         if(projects[i].type !== "game" && projects[i].type !== "project") continue;
-        items.push(
+
+        var list = (projects[i].is_top) ? topProjects : otherProjects;
+        list.push(
             <BoxLink
                 key={projects[i].id}
                 id={projects[i].id}
@@ -32,8 +35,13 @@ function Projects() {
     return (
     <>
         <Heading title={"Projects"}/>
+        <h1 className="sectionTitle">Top Projects</h1>
         <ol className='workcomp-container'>
-            {items}
+            {topProjects}
+        </ol>
+        <h1 className="sectionTitle">Other Projects</h1>
+        <ol className='workcomp-container'>
+            {otherProjects}
         </ol>
     </>
     )

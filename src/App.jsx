@@ -7,6 +7,8 @@ import Contact from './pages/Contact';
 import ProjectDetail from './pages/ProjectDetail';
 import Footer from './components/Footer.jsx';
 
+//<Route path="/art" element={<Art />} />
+
 function App() {
   return (
     <>
@@ -15,7 +17,6 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/projects" element={<Projects />} />
-          <Route path="/art" element={<Art />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/projects/:projectId" element={<ProjectDetail />} />
           <Route path="/art/:projectId" element={<ProjectDetail />} />

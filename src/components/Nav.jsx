@@ -13,6 +13,12 @@ function Nav() {
     setIsOpen(false);
   };
 
+  //        <li>
+  //           <NavLink to="/art" className="navitem" onClick={closeMenu}>
+  //             Art
+  //           </NavLink>
+  //         </li>
+
   return (
     <nav id="navbar">
       <button 
@@ -34,11 +40,6 @@ function Nav() {
         <li>
           <NavLink to="/projects" className="navitem" onClick={closeMenu}>
             Projects
-          </NavLink>
-        </li>
-        <li>
-          <NavLink to="/art" className="navitem" onClick={closeMenu}>
-            Art
           </NavLink>
         </li>
         <li className="contact-item">

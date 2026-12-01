@@ -18,8 +18,8 @@
     margin: 50px;
     padding: 20px;
 
-    border: 2px rgba(0, 0, 0, .5) ridge;
-    border-radius: 30px;
+    border: 2px rgba(255, 255, 255, .1) solid;
+    border-radius: 10px;
     background-color: rgba(0, 0, 0, 0.75);
 
     backdrop-filter: blur(10px);
@@ -36,30 +36,18 @@
   width: 100%;
   height: 420px; /* fixed height */
 
-  border-radius: 10px;
+  border-radius: 5px;
 
   background-image: 
     radial-gradient(circle, color-mix(in srgb, var(--accent2) 10%, transparent) 1px, transparent 1px),
     radial-gradient(circle, color-mix(in srgb, var(--accent2) 10%, transparent) 1px, transparent 1px);
   background-size: 20px 20px;
   background-position: 0 0, 10px 10px;
-
-  -webkit-mask-image: radial-gradient(
-    circle 30px at calc(15px) calc(15px),
-    transparent 95%,
-    black 100%
-  );
-  mask-image: radial-gradient(
-    circle 30px at calc(15px) calc(15px),
-    transparent 95%,
-    black 100%
-  );
-
 }
 .image-wrapper img {
   display: block;
   border: 2px var(--accent2) solid;
-  border-radius: 10px;
+  border-radius: 5px;
   width: 100%;
   height: 100%;
   object-fit: contain; /* scales image without cropping */
@@ -114,7 +102,6 @@
     justify-content: center;
     gap: 8px;
 }
-
 .dot {
     width: 8px;
     height: 8px;
@@ -123,24 +110,32 @@
     cursor: pointer;
     transition: background-color 0.2s ease;
 }
-
 .dot.active {
     background-color: #fff;
 }
 
-.project-container > h2 {
+.project-container > h1 {
   color: white;
-  font-size: 2.5rem;
   margin-bottom: 20px;
   margin-top: 20px;
 }
-
+.project-container > h3 {
+    color: white;
+    margin-bottom: 20px;
+    margin-top: 20px;
+    width: 90%;
+}
 .project-container > p {
   color: white;
-  font-size: 1.25rem;
   line-height: 1.6;
   text-align: left;
+  margin: 0 0 1em 0;
   width: 80%;
+}
+.project-container > ul {
+    color: white;
+    line-height: 1.6;
+    width: 80%;
 }
 
 .tech-stack-detail {
@@ -151,8 +146,6 @@
 .tech-stack-detail > p {
   margin: 0;
   padding: 0;
-
-  font-size: 1.5rem;
 }
 
 .d-see-more {
@@ -166,18 +159,15 @@
   text-decoration: none;
   transition: all 0.3s ease;
 }
-
 .d-see-more a {
   color: white;
   text-decoration: none;
 }
-
 .d-see-more:hover {
   background-color: var(--accent2);
 }
 
-.back-button
-{
+.back-button {
   position: absolute;
 
   left: 10px;
@@ -186,22 +176,20 @@
   height: 50px;
   width: 50px;
 
-  background-color: rgba(0, 0, 0, 0.0);
+  background-color: rgba(0, 0, 0);
   backdrop-filter: blur(10px);
 
   border: 2px var(--accent2) solid;
-  border-radius: 100vmax;
+  border-radius: 5px;
   cursor: pointer;
 
   transition: 0.3s ease;
 
   z-index: 2;
 }
-
 .back-button:hover {
   background-color: var(--accent2);
 }
-
 .back-button span {
     display: block;
     width: 20px;
@@ -209,12 +197,11 @@
     margin: 5px auto;
     background-color: var(--accent2);
     transition: all 0.3s ease;
+    border-radius: 5px;
 }
-
 .back-button span:nth-child(1) {
     transform: rotate(-45deg) translate(0px, -4px);
 }
-
 .back-button span:nth-child(2) {
     transform: rotate(45deg) translate(0px, 4px);
 }
@@ -225,13 +212,6 @@
 }
 .project-container {
     width: 500px;
-}
-.project-container > h2 {
-  font-size: 2.0rem;
-}
-.project-container > p {
-  font-size: 1.15rem;
-  width: 85%;
 }
 .tech-stack-detail > p {
   font-size: 1.35rem;
@@ -248,16 +228,6 @@
 }
 .project-container {
     width: 300px;
-}
-.project-container > h2 {
-  font-size: 1.5rem;
-}
-.project-container > p {
-  font-size: 1.0rem;
-  width: 90%;
-}
-.tech-stack-detail > p {
-  font-size: 1.25rem;
 }
 .tech-stack-detail {
   width: 90%;
